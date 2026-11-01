@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Publish the operator-authorized privacy information dated 1 November 2026:
+  profile/session/track locations, providers, retention, deletion and access
+  requests. Keep Brevo tracking and Supabase transfer-assessment gaps explicit.
+- Publish the prepared website privacy hardening and account-deletion flow,
+  restricted asset upload, security headers and safe missing-page responses.
+  Preserve published versioned Terms. Internal audit files are excluded.
+
 - Match the bilingual Terms and versioned archive to the existing legal-page
   design: local Inter/Anton/JetBrains Mono fonts, lime headings, consistent
   content width, header/footer and accessible mobile navigation. Preserve the

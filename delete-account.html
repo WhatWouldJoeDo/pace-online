@@ -2,10 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://exlcrsifebjjawzcdutk.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Delete Account — Pace</title>
-<link rel="icon" href="assets/favicon.png" type="image/png">
-<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="canonical" href="https://pace-online.de/delete-account">
+<meta name="description" content="Delete your Pace account and learn how associated data is removed and how to contact support.">
+
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
 <style>
   :root {
     --bg: #09090b;
@@ -93,34 +98,38 @@
   .danger-note p { margin: 0 0 8px; }
   .danger-note p:last-child { margin-bottom: 0; }
 </style>
-<link rel="stylesheet" href="assets/accessibility.css">
+<link rel="stylesheet" href="/assets/accessibility.css">
 </head>
 <body class="legal-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="wrap">
   <header class="legal-header">
-    <a class="logo" href="index.html" aria-label="Pace home"><span class="dot"></span>Pace</a>
-    <a class="home-link" href="index.html">← Back to Pace</a>
+    <a class="logo" href="/index.html" aria-label="Pace home"><span class="dot"></span>Pace</a>
+    <a class="home-link" href="/index.html">← Back to Pace</a>
   </header>
 
   <main id="main" tabindex="-1">
   <h1>Delete <span>Account</span></h1>
-  <p class="meta">Permanent deletion of your account and all associated data</p>
+  <p class="meta">Delete your Pace account</p>
 
   <p>
-    Use this page to permanently delete your Pace account and all data associated with it. This
+    Use this page to request permanent deletion of your Pace account. This
     includes your profile, photos, swipes, teammate links, messages, location data and premium
-    entitlements. Deletion is <strong>immediate and permanent</strong> — it cannot be undone.
+    entitlements. Account deletion is permanent; separate retention rules apply to
+    limited safety, purchase, shared-group and backup records as described below.
   </p>
   <p>
-    If you have a paid Pace subscription, you must cancel it in your app store's subscription
-    settings first — deleting your account does not stop store billing.
+    If you have a paid Pace subscription, cancel it separately in your app store's subscription
+    settings to stop future renewals. Deleting your account does not stop store billing,
+    and you can request account deletion without first cancelling the subscription.
   </p>
 
   <h2><span>/</span> 1. Sign in</h2>
-  <p>Sign in with the email and password of your Pace account.</p>
+  <p>Sign in with the email and password of your Pace account. If you use Apple or Google sign-in only, delete your account in the app or contact <a href="mailto:support@pace-online.de">support@pace-online.de</a>.</p>
+  <p>Some group content, safety reports, purchase records, logs and backups may follow separate retention rules. See our <a href="/privacy.html">privacy policy</a>.</p>
+  <noscript><p>JavaScript is needed for secure sign-in here. Use the app or contact support to request deletion.</p></noscript>
 
-  <form id="login-form">
+  <form id="login-form" method="post">
     <label for="email">Email</label>
     <input id="email" name="email" type="email" autocomplete="email" required>
     <label for="password">Password</label>
@@ -135,8 +144,8 @@
   <div class="hidden" id="delete-panel">
     <p class="hint" id="signed-in-as">Signed in.</p>
     <div class="danger-note" id="deletion-warning">
-      <p><strong>Warning:</strong> this is permanent. Your profile, photos, swipes, teammate links and messages are deleted immediately and can't be recovered.</p>
-      <p>If you have a paid Pace subscription, cancel it in your app store's subscription settings first — deleting your account does not stop store billing.</p>
+      <p><strong>Warning:</strong> this is permanent. Your account, profile and associated personal chats will be removed. Limited records may remain as explained in the privacy policy.</p>
+      <p>If you have a paid Pace subscription, cancel it separately in your app store's subscription settings to stop future renewals. Account deletion does not cancel the subscription.</p>
     </div>
     <label for="confirm">Type <strong>DELETE</strong> to confirm</label>
     <input id="confirm" name="confirm" type="text" autocomplete="off" placeholder="DELETE" aria-describedby="signed-in-as deletion-warning">
@@ -145,8 +154,8 @@
   </div>
 
   <p>
-    <a href="privacy.html">Privacy Policy</a> ·
-    <a href="terms.html">Terms of Service</a> ·
+    <a href="/privacy.html">Privacy Policy</a> ·
+    <a href="/terms.html">Terms of Service</a> ·
     <a href="mailto:support@pace-online.de">Contact</a>
   </p>
 
@@ -155,164 +164,14 @@
   <footer class="footer">
     Pace — find your training partner. Train together, explore together, get better together.
     <nav class="footer-nav" aria-label="Legal pages">
-      <a href="impressum.html" lang="de">Impressum</a>
-      <a href="index.html">Home</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
+      <a href="/impressum.html" lang="de">Impressum</a>
+      <a href="/index.html">Home</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
     </nav>
   </footer>
 </div>
 
-<script>
-(function () {
-  const SUPABASE_URL = "https://exlcrsifebjjawzcdutk.supabase.co";
-  const PUBLISHABLE_KEY = "sb_publishable_FXtPs7W2HFgapJc12pGzIA_bnyYmZ_W";
-
-  const loginForm = document.getElementById("login-form");
-  const loginBtn = document.getElementById("login-btn");
-  const loginMsg = document.getElementById("login-msg");
-  const email = document.getElementById("email");
-  const password = document.getElementById("password");
-  const forgotLink = document.getElementById("forgot-link");
-  const deletePanel = document.getElementById("delete-panel");
-  const signedInAs = document.getElementById("signed-in-as");
-  const confirm = document.getElementById("confirm");
-  const deleteBtn = document.getElementById("delete-btn");
-  const deleteMsg = document.getElementById("delete-msg");
-
-  let accessToken = null;
-  let accountDeleted = false;
-
-  function show(el, ok) {
-    el.classList.remove("hidden");
-    el.classList.toggle("ok", ok === true);
-    el.classList.toggle("error", ok === false);
-  }
-
-  function hide(el) {
-    el.textContent = "";
-  }
-
-  async function postJson(url, body, headers) {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: Object.assign(
-        { "Content-Type": "application/json", apikey: PUBLISHABLE_KEY },
-        headers || {}
-      ),
-      body: body ? JSON.stringify(body) : undefined,
-    });
-    let data = null;
-    try { data = await res.json(); } catch (_) { /* non-JSON */ }
-    return { status: res.status, data };
-  }
-
-  function setBusy(btn, busy, label) {
-    btn.disabled = busy;
-    btn.setAttribute("aria-busy", String(busy));
-    btn.textContent = label;
-  }
-
-  loginForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    hide(loginMsg);
-    setBusy(loginBtn, true, "Signing in…");
-
-    try {
-      const { status, data } = await postJson(
-        SUPABASE_URL + "/auth/v1/token?grant_type=password",
-        { email: email.value.trim(), password: password.value }
-      );
-      if (status !== 200 || !data.access_token) {
-        show(loginMsg, false);
-        loginMsg.textContent = "Sign-in failed. Check your email and password.";
-        return;
-      }
-      accessToken = data.access_token;
-      signedInAs.textContent = "Signed in as " + email.value.trim() + ".";
-      hide(loginMsg);
-      loginForm.classList.add("hidden");
-      deletePanel.classList.remove("hidden");
-      email.disabled = true;
-      password.value = "";
-      confirm.focus();
-    } catch (err) {
-      show(loginMsg, false);
-      loginMsg.textContent = "Something went wrong. Please try again.";
-    } finally {
-      setBusy(loginBtn, false, "Sign in");
-    }
-  });
-
-  forgotLink.addEventListener("click", async (e) => {
-    e.preventDefault();
-    hide(loginMsg);
-    const addr = email.value.trim();
-    if (!addr) {
-      show(loginMsg, false);
-      loginMsg.textContent = "Enter your email address first.";
-      email.focus();
-      return;
-    }
-    try {
-      await postJson(
-        SUPABASE_URL + "/auth/v1/recover",
-        { email: addr }
-      );
-      show(loginMsg, true);
-      loginMsg.textContent = "If an account exists for " + addr + ", a password reset link is on its way. Follow it in the app.";
-    } catch (_) {
-      show(loginMsg, false);
-      loginMsg.textContent = "Something went wrong. Please try again.";
-    }
-  });
-
-  confirm.addEventListener("input", () => {
-    deleteBtn.disabled = accountDeleted || confirm.value.trim() !== "DELETE";
-  });
-
-  deleteBtn.addEventListener("click", async () => {
-    if (accountDeleted || confirm.value.trim() !== "DELETE" || !accessToken) return;
-    hide(deleteMsg);
-    setBusy(deleteBtn, true, "Deleting…");
-
-    try {
-      const { status, data } = await postJson(
-        SUPABASE_URL + "/functions/v1/delete-account",
-        null,
-        { Authorization: "Bearer " + accessToken }
-      );
-      if (data && data.ok === true) {
-        accountDeleted = true;
-        accessToken = null;
-        deleteBtn.disabled = true;
-        confirm.disabled = true;
-        show(deleteMsg, true);
-        deleteMsg.textContent = "Your account and all associated data have been deleted.";
-        deleteMsg.focus();
-        return;
-      }
-      const message = data && data.message ? data.message : "";
-      if (data && data.ok === false && /not found|already/i.test(message)) {
-        accountDeleted = true;
-        accessToken = null;
-        confirm.disabled = true;
-        show(deleteMsg, true);
-        deleteMsg.textContent = "This account appears to have been deleted already, or was not found.";
-        deleteMsg.focus();
-        return;
-      }
-      show(deleteMsg, false);
-      deleteMsg.textContent = "Deletion failed: " + (message || "unknown error") + ". Please try again.";
-    } catch (err) {
-      show(deleteMsg, false);
-      deleteMsg.textContent = "Could not reach the deletion service. Check your connection and try again.";
-    } finally {
-      setBusy(deleteBtn, false, "Delete account");
-      deleteBtn.disabled = accountDeleted || confirm.value.trim() !== "DELETE";
-    }
-  });
-})();
-</script>
+<script src="/assets/delete-account.js" defer></script>
 </body>
 </html>
