@@ -280,7 +280,7 @@
     }
 
     .mobile-nav a:not(.button)::after {
-      content: "↗";
+      content: "â†—";
       color: var(--primary);
       font-family: var(--sans);
       font-size: 20px;
@@ -399,283 +399,97 @@
       will-change: transform;
     }
 
-    .visual-index {
-      position: absolute;
-      top: 46px;
-      right: -50px;
-      z-index: 5;
-      writing-mode: vertical-rl;
-      color: var(--muted);
-      font: 500 9px/1 var(--mono);
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-
-    .profile-frame {
-      position: relative;
-      padding: 12px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface);
-      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.55);
-    }
-
-    .profile-card {
-      position: relative;
+    .dash-feed {
       aspect-ratio: 4 / 5;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: #161619;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      border-radius: 20px;
+      scrollbar-width: none;
     }
-
-    .profile-card.is-interactive {
-      touch-action: pan-y pinch-zoom;
-      cursor: grab;
-      user-select: none;
-    }
-
-    .profile-card.is-dragging { cursor: grabbing; }
-
-    .profile-photos {
-      display: flex;
-      height: 100%;
-      transform: translateX(calc(var(--photo-index, 0) * -100% + var(--photo-drag, 0px)));
-      transition: transform 300ms ease;
-    }
-
-    .is-dragging .profile-photos { transition: none; }
-
-    .profile-photos > img {
-      flex: 0 0 100%;
-      min-width: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      filter: saturate(0.85) contrast(1.05);
-      transition: filter 500ms ease;
-    }
-
-    .hero-visual:hover .profile-photos > img {
-      filter: saturate(1) contrast(1.05);
-    }
-
-    .profile-card::before,
-    .profile-card::after {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      content: "";
-      pointer-events: none;
-    }
-
-    .profile-card::before {
-      top: auto;
-      height: 220px;
-      background: linear-gradient(to top, rgba(9, 9, 11, 0.96), rgba(0, 0, 0, 0.1), transparent);
-    }
-
-    .profile-card::after {
-      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 24%);
-    }
-
-    .photo-progress {
-      position: absolute;
-      top: 3px;
-      right: 13px;
-      left: 13px;
-      z-index: 3;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-    }
-
-    .photo-progress button {
-      display: grid;
-      align-items: center;
-      height: 24px;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    .photo-progress button::after {
-      content: "";
-      height: 3px;
-      background: #a1a1aa;
-      box-shadow: 0 0 0 1px #09090b;
-    }
-
-    .photo-progress button[aria-current="true"]::after { background: var(--primary); }
-
-    .photo-arrow {
-      position: absolute;
-      top: min(43%, calc(100% - 236px));
-      transform: translateY(-50%);
-      z-index: 4;
-      display: grid;
-      place-items: center;
-      width: 40px;
-      height: 44px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(0, 0, 0, 0.65);
-      color: var(--fg);
-      font: 24px/1 var(--sans);
-      cursor: pointer;
-    }
-
-    .photo-arrow:hover { background: rgba(0, 0, 0, 0.7); }
-    .photo-arrow-prev { left: 12px; }
-    .photo-arrow-next { right: 12px; }
-    .photo-arrow[aria-disabled="true"] { opacity: 0.3; cursor: default; }
-    .photo-progress[hidden], .photo-arrow[hidden] { display: none; }
-
-    .photo-status {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-
-    .profile-copy {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      z-index: 3;
-      display: grid;
-      gap: 12px;
-      padding: 48px 12px 8px;
-      background: linear-gradient(to top, rgba(9, 9, 11, 0.94), rgba(9, 9, 11, 0.8) calc(100% - 48px), transparent);
-      pointer-events: none;
-    }
-
-    .profile-heading {
-      padding: 0 8px;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
-    }
-
-    .sport-line {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--primary);
-      margin-bottom: 8px;
-      font: 400 11px/1.5 var(--mono);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
-    .sport-line::before {
-      width: 24px;
-      height: 2px;
-      content: "";
-      background: var(--primary);
-    }
-
-    .profile-name {
-      margin: 0;
-      font: 400 48px/0.95 var(--display);
-      letter-spacing: -0.025em;
-      text-transform: uppercase;
-    }
-
-    .profile-distance {
-      margin: 8px 0 0;
-      color: rgba(255, 255, 255, 0.7);
-      font: 400 10px/1.5 var(--mono);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
-    .profile-tags {
-      display: flex;
-      gap: 6px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .profile-tags li {
-      flex-shrink: 0;
-      padding: 4px 8px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.05);
-      color: rgba(255, 255, 255, 0.8);
-      font: 400 9px/1.5 var(--mono);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      -webkit-backdrop-filter: blur(6px);
-      backdrop-filter: blur(6px);
-    }
-
-    .mock-actions {
+    .dash-feed.forward-feed { position: relative; overflow: clip; touch-action: pinch-zoom; }
+    .forward-feed > .dash-card { position: absolute; inset: 0; }
+    .forward-feed > .dash-card + .dash-card { top: 100%; bottom: auto; }
+    .dash-card {
       position: relative;
-      isolation: isolate;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 52px;
-      padding: 0 20px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.025);
-      font: 400 11px/1.5 var(--mono);
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
+      height: 100%;
+      overflow: hidden;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      background: #171717;
     }
-
-    .mock-actions::before {
+    .dash-card > img { width: 100%; height: 100%; object-fit: cover; }
+    .dash-caption {
       position: absolute;
-      inset: 0;
-      padding: 1px;
-      border-radius: inherit;
-      background: linear-gradient(105deg, rgba(150, 150, 150, 0.4), rgba(217, 255, 0, 0.2) 45%, rgba(217, 255, 0, 0.85));
-      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      mask-composite: exclude;
-      content: "";
-    }
-
-    .mock-actions::after {
-      position: absolute;
-      inset: 4px 0 4px 50%;
-      z-index: -1;
-      border-radius: 12px;
-      background: linear-gradient(to right, transparent, rgba(217, 255, 0, 0.25));
-      opacity: 0.15;
-      filter: blur(16px);
-      content: "";
-    }
-
-    .mock-action { color: rgb(150, 150, 150); }
-    .mock-action.match { color: rgb(180, 195, 115); }
-
-    .match-note {
-      position: relative;
+      inset: auto 0 0;
       display: grid;
-      grid-template-columns: 8px 1fr;
-      gap: 5px 14px;
-      width: 100%;
-      margin-top: 16px;
-      padding: 16px 18px;
-      border: 1px solid rgba(217, 255, 0, 0.22);
-      border-radius: 16px;
-      background: #10120e;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 4px 12px;
+      padding: 48px 20px 18px;
+      background: linear-gradient(transparent, #09090be8 48%, #09090b);
     }
-
-    .match-note .match-dot {
-      width: 8px;
-      height: 8px;
-      grid-row: span 2;
-      align-self: center;
+    .dash-caption h3 { margin: 0; font: 400 clamp(30px, 5vw, 46px)/1 var(--display); }
+    .dash-caption p { margin: 0; grid-column: 1 / -1; font: 12px/1.5 var(--mono); }
+    .dash-caption > span {
+      justify-self: start;
+      margin-top: 5px;
+      padding: 5px 10px;
+      border: 1px solid #ffffff60;
+      border-radius: 20px;
+      font: 12px/1.4 var(--mono);
+    }
+    .dash-connect {
+      width: 56px;
+      height: 56px;
+      border: 1px solid #ffffff80;
       border-radius: 50%;
-      background: var(--primary);
+      background: #151515bb url('/assets/connect-lettering.svg') center / contain no-repeat;
+      cursor: pointer;
     }
-
-    .match-note strong { font: 600 14px/1.3 var(--sans); }
-    .match-note span { color: var(--muted); font: 400 11px/1.5 var(--sans); }
+    .dash-connect::after {
+      display: block;
+      width: 27px;
+      height: 24px;
+      margin: auto;
+      background: var(--primary);
+      mask: url('/assets/connect-mark.svg') center / contain no-repeat;
+      content: "";
+    }
+    .dash-feed::-webkit-scrollbar, .dash-connect[hidden] { display: none; }
+    .dash-card.is-connecting::before,
+    .dash-card.is-connecting::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .dash-card.is-connecting::before {
+      left: var(--wave-x);
+      top: var(--wave-y);
+      width: 260%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle closest-side, transparent 86%, #ecffcf32 94%, #f7ffe668 96%, transparent);
+      animation: dash-wave 560ms ease-out both;
+    }
+    .dash-card.is-connecting::after {
+      inset: 0;
+      border-radius: 20px;
+      box-shadow: inset 0 0 0 2px var(--primary), inset 0 0 14px #d9ff0066;
+      animation: dash-rim 470ms ease-out 70ms both;
+    }
+    @keyframes dash-wave {
+      from { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+      to { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+    }
+    @keyframes dash-rim {
+      0%, 100% { opacity: 0; }
+      32% { opacity: .85; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .dash-card.is-connecting::before { display: none; }
+      .dash-card.is-connecting::after { animation-duration: 220ms; animation-delay: 0ms; }
+    }
 
     .ticker {
       display: flex;
@@ -1235,7 +1049,7 @@
 
     .privacy-list li::before {
       color: var(--primary);
-      content: "✓";
+      content: "âœ“";
       font-family: var(--mono);
     }
 
@@ -1384,7 +1198,6 @@
       }
 
       .hero-title { font-size: clamp(68px, 8.6vw, 96px); }
-      .visual-index { right: -34px; }
       .statement { grid-template-columns: 1fr 0.62fr; }
     }
 
@@ -1402,7 +1215,6 @@
 
       .hero-title { font-size: clamp(72px, 18vw, 112px); }
       .hero-visual { justify-self: center; width: min(90%, 480px); }
-      .visual-index { right: -30px; }
 
       .section-header,
       .statement,
@@ -1439,8 +1251,6 @@
       .button { width: 100%; min-height: 54px; }
       .hero-note { font-size: 8px; }
       .hero-visual { width: calc(100% - 18px); }
-      .visual-index { display: none; }
-      .profile-frame { padding: 8px; }
 
       .ticker-item { font-size: 20px; }
       .ticker-item::after { margin: 0 22px; }
@@ -1546,10 +1356,7 @@ html { scroll-padding-top: 112px; }
 .fact strong { font: 500 38px/1.2 var(--sans); letter-spacing: -.06em; }
 .fact span { font: 400 11px/1.6 var(--sans); text-transform: none; letter-spacing: 0; }
 .hero-visual { width: min(100%, 400px); justify-self: center; transform: none; will-change: auto; }
-.visual-index { top: 28px; right: -24px; font-size: 8px; }
-.profile-frame { border-radius: 27px; padding: 9px; background: #1a1a1d; box-shadow: 0 24px 80px #0004; }
-.profile-card { border-radius: 20px; }
-.photo-arrow { border-radius: 50%; }
+
 .section-header { gap: 60px; margin-bottom: 48px; }
 .section-intro { font-size: 15px; line-height: 1.8; }
 #so-funktionierts { border-top: 1px solid var(--line); }
@@ -1648,7 +1455,6 @@ html { scroll-padding-top: 112px; }
   .fact { display: block; }
   .fact span { text-align: left; margin-top: 8px; font-size: 10px; }
   .hero-visual { width: calc(100% - 16px); max-width: 370px; }
-  .visual-index { display: none; }
   .section-heading, .privacy-copy h2 { font-size: clamp(38px, 10vw, 54px); }
   .section-header { gap: 24px; margin-bottom: 32px; }
   .section-intro { font-size: 14px; }

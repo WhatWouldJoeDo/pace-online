@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <path id="arc" d="M3 32a29 29 0 0 0 58 0"/>
+  </defs>
+  <g fill="white" font-family="Arial, sans-serif" font-size="9.5" font-weight="900" letter-spacing="1.1" text-anchor="middle">
+    <text transform="rotate(180 32 32)"><textPath href="#arc" startOffset="50%">CONNECT</textPath></text>
+    <text><textPath href="#arc" startOffset="50%">CONNECT</textPath></text>
+  </g>
+  <path d="M6 30v6m-3-3h6m49-3v6m-3-3h6" fill="none" stroke="white" stroke-width="1.6"/>
+</svg>

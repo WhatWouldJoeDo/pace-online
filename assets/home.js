@@ -54,7 +54,7 @@
       const setMenu = (open, restoreFocus = true) => {
         const focusWasInMenu = mobileNav.contains(document.activeElement) || document.activeElement === menuButton;
         menuButton.setAttribute("aria-expanded", String(open));
-        menuButton.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+        menuButton.setAttribute("aria-label", open ? "MenÃ¼ schlieÃŸen" : "MenÃ¼ Ã¶ffnen");
         mobileNav.classList.toggle("is-open", open);
         mobileNav.hidden = !open;
         mobileNav.inert = !open;
@@ -119,69 +119,84 @@
         revealItems.forEach((item) => observer.observe(item));
       }
 
-      const visual = document.getElementById("hero-visual");
-      const profileCard = visual.querySelector(".profile-card");
-      const photos = [...profileCard.querySelectorAll(".profile-photos > img")];
-      const photoButtons = [...profileCard.querySelectorAll(".photo-progress button")];
-      const previousPhoto = profileCard.querySelector(".photo-arrow-prev");
-      const nextPhoto = profileCard.querySelector(".photo-arrow-next");
-      const photoStatus = profileCard.querySelector(".photo-status");
-      let photoIndex = 0;
-      let photoGesture = null;
-
-      const showPhoto = (index) => {
-        photoIndex = Math.max(0, Math.min(photos.length - 1, index));
-        profileCard.style.setProperty("--photo-index", photoIndex);
-        photos.forEach((photo, index) => photo.setAttribute("aria-hidden", String(index !== photoIndex)));
-        photoButtons.forEach((button, index) => button.setAttribute("aria-current", String(index === photoIndex)));
-        // Keep focus on the arrow when reaching an end of the carousel.
-        previousPhoto.setAttribute("aria-disabled", String(photoIndex === 0));
-        nextPhoto.setAttribute("aria-disabled", String(photoIndex === photos.length - 1));
-        photoStatus.textContent = `Foto ${photoIndex + 1} von ${photos.length}`;
-      };
-
-      photoButtons.forEach((button, index) => button.addEventListener("click", () => showPhoto(index)));
-      previousPhoto.addEventListener("click", () => showPhoto(photoIndex - 1));
-      nextPhoto.addEventListener("click", () => showPhoto(photoIndex + 1));
-      profileCard.addEventListener("keydown", (event) => {
-        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-        event.preventDefault();
-        if (event.key === "Home") showPhoto(0);
-        else if (event.key === "End") showPhoto(photos.length - 1);
-        else showPhoto(photoIndex + (event.key === "ArrowRight" ? 1 : -1));
-      });
-
-      profileCard.addEventListener("pointerdown", (event) => {
-        if (!event.isPrimary || event.button !== 0 || event.target.closest("button")) return;
-        photoGesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
-        profileCard.setPointerCapture(event.pointerId);
-      });
-      profileCard.addEventListener("pointermove", (event) => {
-        if (!photoGesture || event.pointerId !== photoGesture.id) return;
-        const dx = event.clientX - photoGesture.x;
-        const dy = event.clientY - photoGesture.y;
-        if (!profileCard.classList.contains("is-dragging") && Math.abs(dx) <= Math.max(8, Math.abs(dy))) return;
-        profileCard.classList.add("is-dragging");
-        const atEdge = (photoIndex === 0 && dx > 0) || (photoIndex === photos.length - 1 && dx < 0);
-        const drag = Math.max(-profileCard.clientWidth, Math.min(profileCard.clientWidth, dx));
-        profileCard.style.setProperty("--photo-drag", `${atEdge ? drag * 0.2 : drag}px`);
-      });
-      const finishPhotoGesture = (event) => {
-        if (!photoGesture || event.pointerId !== photoGesture.id) return;
-        const dx = event.clientX - photoGesture.x;
-        const dy = event.clientY - photoGesture.y;
-        const threshold = Math.min(60, profileCard.clientWidth * 0.15);
-        if (event.type === "pointerup" && Math.abs(dx) > threshold && Math.abs(dx) > Math.abs(dy)) {
-          showPhoto(photoIndex + (dx < 0 ? 1 : -1));
+      const feed = document.getElementById("dash-feed");
+      const cards = [...feed.querySelectorAll(".dash-card")];
+      feed.classList.add("forward-feed");
+      let advancing = false;
+      const advance = async () => {
+        const current = feed.firstElementChild;
+        if (advancing || current.classList.contains("is-connecting")) return;
+        advancing = true;
+        if (current.contains(document.activeElement)) feed.focus({ preventScroll: true });
+        if (!reducedMotion.matches) {
+          const frames = [{ transform: "translateY(0)" }, { transform: "translateY(-100%)" }];
+          const animations = cards.map(card => card.animate(frames, {
+            duration: 360, easing: "cubic-bezier(.22,.7,.26,1)", fill: "forwards",
+          }));
+          await Promise.all(animations.map(animation => animation.finished));
+          animations.forEach(animation => animation.cancel());
         }
-        photoGesture = null;
-        profileCard.classList.remove("is-dragging");
-        profileCard.style.removeProperty("--photo-drag");
-        if (profileCard.hasPointerCapture(event.pointerId)) profileCard.releasePointerCapture(event.pointerId);
+        feed.append(current);
+        current.inert = true;
+        feed.firstElementChild.inert = false;
+        advancing = false;
       };
-      ["pointerup", "pointercancel", "lostpointercapture"].forEach((type) => profileCard.addEventListener(type, finishPhotoGesture));
-      profileCard.classList.add("is-interactive");
-      profileCard.querySelectorAll(".photo-progress, .photo-arrow").forEach((control) => { control.hidden = false; });
+
+      let touchStart = null;
+      feed.addEventListener("touchstart", event => {
+        const point = event.touches[0];
+        touchStart = event.touches.length === 1 ? { x: point.clientX, y: point.clientY } : null;
+      }, { passive: true });
+      feed.addEventListener("touchcancel", () => { touchStart = null; });
+      feed.addEventListener("touchend", event => {
+        if (!touchStart) return;
+        const point = event.changedTouches[0];
+        const distance = touchStart.y - point.clientY;
+        if (distance > 35 && distance > Math.abs(touchStart.x - point.clientX)) advance();
+        touchStart = null;
+      }, { passive: true });
+
+      let wheelDistance = 0;
+      let wheelUsed = false;
+      let wheelReset;
+      feed.addEventListener("wheel", event => {
+        if (event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+        event.preventDefault();
+        clearTimeout(wheelReset);
+        wheelReset = setTimeout(() => { wheelUsed = false; wheelDistance = 0; }, 160);
+        const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? feed.clientHeight : 1;
+        wheelDistance = Math.max(0, wheelDistance + event.deltaY * unit);
+        if (!wheelUsed && wheelDistance >= 24) {
+          wheelUsed = true;
+          advance();
+        }
+      }, { passive: false });
+      feed.addEventListener("keydown", event => {
+        if (event.key === " " && event.target !== feed) return;
+        if (!["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) return;
+        event.preventDefault();
+        if (!event.repeat && !event.shiftKey && ["ArrowDown", "PageDown", "End", " "].includes(event.key)) advance();
+      });
+      cards.forEach(card => {
+        const button = card.querySelector(".dash-connect");
+        card.inert = card !== feed.firstElementChild;
+        button.hidden = false;
+        button.addEventListener("click", event => {
+          if (advancing || card.classList.contains("is-connecting")) return;
+          const bounds = card.getBoundingClientRect();
+          const badge = button.getBoundingClientRect();
+          const x = event.detail ? event.clientX : badge.left + badge.width / 2;
+          const y = event.detail ? event.clientY : badge.top + badge.height / 2;
+          card.style.setProperty("--wave-x", (x - bounds.left) + "px");
+          card.style.setProperty("--wave-y", (y - bounds.top) + "px");
+          card.classList.add("is-connecting");
+        });
+        card.addEventListener("animationend", event => {
+          if (event.animationName !== "dash-rim") return;
+          card.classList.remove("is-connecting");
+          if (card === feed.firstElementChild) advance();
+        });
+      });
 
       document.getElementById("year").textContent = new Date().getFullYear();
     })();

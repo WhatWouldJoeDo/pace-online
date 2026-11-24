@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#09090b">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Finde Trainingspartner:innen in deiner Nähe. Entdecken, matchen, gemeinsam trainieren – mit Pace.">
+  <meta name="description" content="Finde Trainingspartner:innen in deiner Nähe. Entdecke Sportprofile im Dash-Feed, plane deine Strecke und verabrede dich zu einer Session.">
   <meta property="og:title" content="Pace – Finde deinen Trainingspartner">
   <meta property="og:description" content="Run, ride, swim, hike – together. Pace bringt dich mit Athlet:innen in deiner Nähe zusammen.">
   <meta property="og:type" content="website">
@@ -85,7 +85,7 @@
         <div class="hero-note"><span class="pulse" aria-hidden="true"></span>Kostenlos loslegen · ab 18</div>
       </div>
       <div class="hero-caption"><span class="caption-dot" aria-hidden="true"></span><span lang="en">Less scrolling.<br>More moving.</span></div>
-      <div class="hero-bottom"><span lang="en">Discover. Connect. Move.</span><a href="#community" aria-label="Mehr über Pace erfahren">Zusammen geht mehr <span aria-hidden="true">↓</span></a></div>
+      <div class="hero-bottom"><span lang="en">Discover. Train. Together.</span><a href="#community" aria-label="Mehr über Pace erfahren">Zusammen geht mehr <span aria-hidden="true">↓</span></a></div>
     </section>
 
     <section class="ticker" aria-label="Sportarten bei Pace">
@@ -239,10 +239,10 @@
     <section class="section statement" id="community" aria-labelledby="statement-title">
       <div class="statement-content">
         <span class="section-label">Dein Sport. Deine Teammates.</span>
-        <h2 class="statement-title reveal" id="statement-title">Raus aus dem Feed.<br><span class="outline">Rein ins Training.</span></h2>
+        <h2 class="statement-title reveal" id="statement-title">Durch den Dash-Feed.<br><span class="outline">Rein ins Training.</span></h2>
         <div class="statement-copy reveal">
           <p>Neu in der Stadt? Neue Sportart? Oder einfach keine Lust, allein loszuziehen? <strong>Pace bringt dich von „Wer ist dabei?“ zu „Wann starten wir?“</strong></p>
-          <p>Wenn das Interesse gegenseitig ist, plant ihr eure nächste Session direkt im Chat.</p>
+          <p>Wische im Dash nach oben zum nächsten Sportprofil. Probier es hier mit Nika und Paul aus.</p>
           <ul class="fact-grid">
             <li class="fact"><strong>06</strong><span>Profilfotos</span></li>
             <li class="fact"><strong>05</strong><span>Sportarten pro Profil</span></li>
@@ -251,42 +251,25 @@
         </div>
       </div>
       <div class="hero-visual reveal delay-1" id="hero-visual">
-        <span class="visual-index" aria-hidden="true">/ Discover · Connect · Move</span>
-        <div class="profile-frame">
-          <div class="profile-card" role="region" aria-roledescription="Karussell" aria-label="Beispielfotos von Paul" tabindex="0">
-            <div class="profile-photos" id="profile-photos">
-              <img src="/assets/pace-runners.webp" width="1000" height="1250" alt="Zwei Athlet:innen laufen gemeinsam auf einer Bahn" loading="lazy" decoding="async" draggable="false">
-              <img src="/assets/pace-cycling.webp" width="1122" height="1402" alt="Paul mit seinem Rennrad bei einer Ausfahrt" loading="lazy" decoding="async" draggable="false" aria-hidden="true">
-              <img src="/assets/pace-hiking.webp" width="1122" height="1402" alt="Paul beim Wandern in den Bergen" loading="lazy" decoding="async" draggable="false" aria-hidden="true">
+        <div class="dash-feed" id="dash-feed" tabindex="0" role="region" aria-label="Dash-Feed mit zwei Beispielprofilen">
+          <article class="dash-card" aria-label="Beispielprofil Nika">
+            <img src="/assets/mika-cycling.webp" alt="Nika mit ihrem Rennrad" loading="lazy" decoding="async">
+            <div class="dash-caption">
+              <h3>Nika, 23</h3>
+              <button class="dash-connect" type="button" aria-label="Demo-Connect an Nika senden" hidden></button>
+              <p>Etwa 5 km entfernt</p>
+              <span>Cycling · Level 4</span>
             </div>
-            <div class="photo-progress" role="group" aria-label="Foto auswählen" hidden>
-              <button type="button" aria-label="Foto 1 von 3 anzeigen" aria-controls="profile-photos" aria-current="true"></button>
-              <button type="button" aria-label="Foto 2 von 3 anzeigen" aria-controls="profile-photos" aria-current="false"></button>
-              <button type="button" aria-label="Foto 3 von 3 anzeigen" aria-controls="profile-photos" aria-current="false"></button>
+          </article>
+          <article class="dash-card" aria-label="Beispielprofil Paul">
+            <img src="/assets/paul-running.webp" alt="Paul in blauer Laufjacke vor dem Training" loading="lazy" decoding="async">
+            <div class="dash-caption">
+              <h3>Paul, 27</h3>
+              <button class="dash-connect" type="button" aria-label="Demo-Connect an Paul senden" hidden></button>
+              <p>Etwa 3 km entfernt</p>
+              <span>Running · Level 3</span>
             </div>
-            <button class="photo-arrow photo-arrow-prev" type="button" aria-label="Vorheriges Foto" aria-controls="profile-photos" aria-disabled="true" hidden><span aria-hidden="true">‹</span></button>
-            <button class="photo-arrow photo-arrow-next" type="button" aria-label="Nächstes Foto" aria-controls="profile-photos" hidden><span aria-hidden="true">›</span></button>
-            <span class="photo-status" role="status" aria-live="polite" aria-atomic="true">Foto 1 von 3</span>
-            <div class="profile-copy">
-              <div class="profile-heading">
-                <div class="sport-line">Running <span>·</span> LV4</div>
-                <p class="profile-name">Paul, 29</p>
-                <p class="profile-distance">Etwa 5 km entfernt</p>
-              </div>
-              <ul class="profile-tags">
-                <li>Triathlon</li><li>Cycling</li><li>Swimming</li>
-              </ul>
-              <div class="mock-actions" aria-hidden="true">
-                <span class="mock-action">← Pass</span>
-                <span class="mock-action match">Connect →</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="match-note" aria-hidden="true">
-          <div class="match-dot"></div>
-          <strong>You're now teammates!</strong>
-          <span>Say hi. Plan the session.</span>
+          </article>
         </div>
       </div>
     </section>
@@ -311,7 +294,7 @@
           <h2 class="section-heading" id="steps-title">Drei Schritte.<br>Eine Session.</h2>
         </div>
         <p class="section-intro reveal delay-1">
-          Weniger organisieren, mehr bewegen. Pace macht aus einem Profil, einem Swipe und einer Nachricht ein echtes gemeinsames Training.
+          Wer läuft in deinem Tempo? Im Dash siehst du Sportart, Level und Entfernung auf einen Blick.
         </p>
       </div>
 
@@ -322,14 +305,14 @@
           <p>Fotos, Sportarten, Level und persönliche Prompts machen aus deinem Profil mehr als nur ein Bild.</p>
         </article>
         <article class="step reveal delay-1" data-step="2">
-          <div class="step-number"><span>/ 02</span><span>Discover</span></div>
+          <div class="step-number"><span>/ 02</span><span>Dash</span></div>
           <h3>Entdecke Athlet:innen in deiner Nähe.</h3>
-          <p>Lege Radius und Präferenzen fest und swipe durch echte Sportprofile in deiner Umgebung.</p>
+          <p>Wische nach oben zum nächsten Profil oder seitlich durch die Fotos. Ein Tipp aufs Profil öffnet die Details.</p>
         </article>
         <article class="step reveal delay-2" data-step="3">
           <div class="step-number"><span>/ 03</span><span>Move</span></div>
-          <h3>Connect. Chat. Go.</h3>
-          <p>Ein Connect zeigt dein Interesse. Entscheidet ihr euch beide dafür, seid ihr Teammates. In Squad findet ihr euren privaten Chat und plant die nächste Session.</p>
+          <h3>Verabredet euch in Squad.</h3>
+          <p>Tippe auf das runde C, wenn du zusammen trainieren möchtest. Bei gegenseitigem Interesse findet ihr euch unter Connections in Squad und könnt privat schreiben.</p>
         </article>
       </div>
     </section>
@@ -339,7 +322,7 @@
         <canvas class="dot-field" aria-hidden="true"></canvas>
         <div class="feature-intro">
           <span class="section-label" lang="en">Built for movement</span>
-          <h2 id="features-title">Mehr Signal.<br><span>Weniger Scrollen.</span></h2>
+          <h2 id="features-title">Mehr Bewegung.<br><span>Weniger Scrollen.</span></h2>
           <p><strong>Sport und Level auf einen Blick.</strong> Persönliche Antworten geben dir ein Gefühl dafür, ob ihr ähnlich trainiert – bevor ihr euch verabredet.</p>
           <a class="button button-primary feature-enter" href="#feature-details">Pace entdecken <span class="button-arrow" aria-hidden="true">↗</span></a>
           <span class="feature-scroll-note" aria-hidden="true">Scrollen & entdecken <span>↓</span></span>
@@ -416,10 +399,10 @@
         <div class="together-copy reveal">
           <span class="section-label">01 / Pace Sessions</span>
           <h3 id="sessions-title">Morgen laufen.<br><span>Wer kommt mit?</span></h3>
-          <p>Du willst morgen nicht allein los? Erstelle eine öffentliche Session. Andere Pace Nutzer:innen können sie entdecken und beitreten – oder du schließt dich selbst einer Runde an.</p>
+          <p>Erstelle eine öffentliche Session oder schließe dich einer Runde an. Trainierst du allein, wähle „Nur für mich“. Diese Session siehst nur du.</p>
           <ul class="together-facts">
-            <li><span>01</span> Selbst erstellen oder mitmachen</li>
-            <li><span>02</span> Öffentlich für andere Pace Nutzer:innen</li>
+            <li><span>01</span> Eine Strecke unter Tracks planen und speichern</li>
+            <li><span>02</span> Den Track an die Session hängen oder als GPX-Datei teilen</li>
             <li><span>03</span> Im Session-Chat gemeinsam abstimmen</li>
           </ul>
           <a class="hero-text-link" href="https://linktr.ee/pace_official">Deine nächste Session finden <span aria-hidden="true">↗</span></a>
@@ -479,10 +462,10 @@
         <div class="privacy-copy reveal delay-1">
           <span class="section-label" lang="en">Privacy in motion</span>
           <h2 id="privacy-title">Dein Standort.<br><span>Deine Sache.</span></h2>
-          <p>Du bestimmst, wie weit du suchen möchtest. Deine genauen GPS-Daten bleiben geschützt; andere sehen nur eine ungefähre Entfernung.</p>
+          <p>Du bestimmst, wie weit du suchen möchtest. Auf deinem Sportprofil sehen andere nur eine ungefähre Entfernung. Einen Treffpunkt legst du für die jeweilige Session fest.</p>
           <ul class="privacy-list">
             <li>Keine Werbung und kein Verkauf persönlicher Daten</li>
-            <li>Private Einzelchats, sobald ihr beide Connect gewählt habt</li>
+            <li>Private Einzelchats bei gegenseitigem Interesse</li>
             <li>Konto und Profildaten jederzeit löschbar</li>
           </ul>
           <a class="button button-secondary privacy-button" href="/privacy.html">Datenschutz lesen</a>
