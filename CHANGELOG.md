@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Update the Supabase transfer assessment status in the privacy notice.
+
 - Publish the operator-authorized privacy information dated 1 November 2026:
   profile/session/track locations, providers, retention, deletion and access
   requests. Keep Brevo tracking and Supabase transfer-assessment gaps explicit.

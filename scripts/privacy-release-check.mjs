@@ -17,11 +17,13 @@ for (const path of publicPaths) {
   const body = await response.text();
   assert.doesNotMatch(body, /static\.cloudflareinsights\.com|data-cf-beacon/, path);
   if (path.startsWith("/privacy")) {
-    for (const text of ["Last updated: 1 November 2026", "Session meeting points are different",
-      "HeiGIT", "Transfer Impact Assessment remains outstanding", "one-month retention",
+    for (const text of ["Last updated: 17 December 2026", "Session meeting points are different",
+      "HeiGIT", "We have reviewed Supabase&rsquo;s transfer impact assessment.",
+      "We are still verifying some details of international processing for the Pace project.",
+      "one-month retention",
       "not consent to email tracking"])
       assert.ok(body.includes(text), `${path}: ${text}`);
-    assert.doesNotMatch(body, /Updated draft:|before this draft|never shown to other users/);
+    assert.doesNotMatch(body, /Updated draft:|before this draft|never shown to other users|Transfer Impact Assessment remains outstanding/);
   }
   console.log(`PASS ${path}: public content and security headers`);
 }
